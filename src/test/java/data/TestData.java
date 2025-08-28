@@ -3,8 +3,8 @@ package data;
 import com.github.javafaker.Faker;
 
 public class TestData {
-    static Faker faker = new Faker();
-    public static String
+    Faker faker = new Faker();
+    public  String
             firstName = faker.name().firstName(),
             lastName = faker.name().lastName(),
             email = faker.internet().emailAddress(),
@@ -22,7 +22,7 @@ public class TestData {
             state = faker.options().option("NCR", "Uttar Pradesh", "Rajasthan", "Haryana"),
             city = getCityForState(state);
 
-    public static String getCityForState(String state) {
+    public String getCityForState(String state) {
         return switch (state) {
             case "NCR" -> faker.options().option("Delhi", "Gurgaon", "Noida");
             case "Uttar Pradesh" -> faker.options().option("Agra", "Lucknow", "Merrut");

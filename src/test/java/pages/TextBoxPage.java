@@ -2,6 +2,7 @@ package pages;
 
 import com.codeborne.selenide.SelenideElement;
 import org.openqa.selenium.By;
+import pages.components.AdBlocker;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
@@ -16,11 +17,14 @@ public class TextBoxPage {
             outputField = $("#output");
 
 
+
     public TextBoxPage openPage() {
         open("/text-box");
         header.shouldHave(text("Text Box"));
-        executeJavaScript("$('footer').remove();");
-        executeJavaScript("$('#fixedban').remove();");
+        return this;
+    }
+    public TextBoxPage delAds(){
+        AdBlocker.removeBanners();
         return this;
     }
 

@@ -8,6 +8,7 @@ public class TextBoxTests extends TestBase {
     @Test
     void fillFormTest() {
         textBoxPage.openPage()
+                .delAds()
                 .setUserName("Alex")
                 .setUserEmail("alex@cooller.ru")
                 .setUserCurrentAddress("Moscow")

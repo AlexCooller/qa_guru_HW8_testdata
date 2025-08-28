@@ -1,5 +1,6 @@
 package tests;
 
+import data.TestData;
 import org.junit.jupiter.api.Test;
 import pages.RegistrationPage;
 import pages.components.ModalComponent;
@@ -11,50 +12,52 @@ public class RegistrationWithTestData extends TestBase {
 
 RegistrationPage registrationPage = new RegistrationPage();
 ModalComponent modalComponent= new ModalComponent();
+TestData testData = new TestData();
 
     @Test
     void fillFormTest() {
 
         registrationPage.openPage()
-                .setFirstName(firstName)
-                .setLastName(lastName)
-                .setEmail(email)
-                .setGender(gender)
-                .setPhoneNumber(phoneNumber)
-                .setDateOfBirth(day, month, year)
-                .setSubject(subject)
-                .setHobby(hobby)
-                .setPicture(avatar)
-                .setAddress(streetAddress)
-                .setState(state)
-                .setCity(city)
+                .delAds()
+                .setFirstName(testData.firstName)
+                .setLastName(testData.lastName)
+                .setEmail(testData.email)
+                .setGender(testData.gender)
+                .setPhoneNumber(testData.phoneNumber)
+                .setDateOfBirth(testData.day, testData.month, testData.year)
+                .setSubject(testData.subject)
+                .setHobby(testData.hobby)
+                .setPicture(testData.avatar)
+                .setAddress(testData.streetAddress)
+                .setState(testData.state)
+                .setCity(testData.city)
                 .submitForm();
         modalComponent.checkModalIsOpen()
-                .checkResult("Student Name", firstName + " " + lastName)
-                .checkResult("Student Email", email)
-                .checkResult("Gender", gender)
-                .checkResult("Mobile", phoneNumber)
-                .checkResult("Date of Birth", day + " " + month + "," + year)
-                .checkResult("Subjects", subject)
-                .checkResult("Hobbies", hobby)
-                .checkResult("Picture", avatar)
-                .checkResult("Address", streetAddress)
-                .checkResult("State and City", state + " " + city)
+                .checkResult("Student Name", testData.firstName + " " + testData.lastName)
+                .checkResult("Student Email", testData.email)
+                .checkResult("Gender", testData.gender)
+                .checkResult("Mobile", testData.phoneNumber)
+                .checkResult("Date of Birth", testData.day + " " + testData.month + "," + testData.year)
+                .checkResult("Subjects", testData.subject)
+                .checkResult("Hobbies", testData.hobby)
+                .checkResult("Picture", testData.avatar)
+                .checkResult("Address", testData.streetAddress)
+                .checkResult("State and City", testData.state + " " + testData.city)
                 .closeModal();
     }
 
     @Test
     void fillMinimalFormTest() {
         registrationPage.openPage()
-                .setFirstName(firstName)
-                .setLastName(lastName)
-                .setGender(gender)
-                .setPhoneNumber(phoneNumber)
+                .setFirstName(testData.firstName)
+                .setLastName(testData.lastName)
+                .setGender(testData.gender)
+                .setPhoneNumber(testData.phoneNumber)
                 .submitForm();
         modalComponent.checkModalIsOpen()
-                .checkResult("Student Name", firstName + " " + lastName)
-                .checkResult("Gender", gender)
-                .checkResult("Mobile", phoneNumber)
+                .checkResult("Student Name", testData.firstName + " " + testData.lastName)
+                .checkResult("Gender", testData.gender)
+                .checkResult("Mobile", testData.phoneNumber)
                 .closeModal();
     }
 

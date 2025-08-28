@@ -1,6 +1,7 @@
 package pages;
 
 import com.codeborne.selenide.SelenideElement;
+import pages.components.AdBlocker;
 import pages.components.CalendarComponent;
 
 import static com.codeborne.selenide.Condition.text;
@@ -27,12 +28,17 @@ public class RegistrationPage {
 
     CalendarComponent calendarComponent = new CalendarComponent();
 
+
     public RegistrationPage openPage() {
         open("/automation-practice-form");
         header.shouldHave(text("Practice Form"));
         return this;
     }
 
+    public RegistrationPage delAds(){
+        AdBlocker.removeBanners();
+        return this;
+    }
 
     public RegistrationPage setFirstName(String value) {
         firstNameInput.setValue(value);
