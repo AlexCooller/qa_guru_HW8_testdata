@@ -56,15 +56,6 @@ public class PracticeFormTests {
         $(".modal-body").shouldHave(text("NCR Delhi"));
 
 
-
-
-
-
-
-
-
-
-
     }
 
 

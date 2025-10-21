@@ -18,7 +18,7 @@ public class RegistrationPage {
             genderWrapper = $("#genterWrapper"),
             phoneInput = $("#userNumber"),
             dateOfBirthInput = $("#dateOfBirthInput"),
-            subjectInput =  $("#subjectsInput"),
+            subjectInput = $("#subjectsInput"),
             subjectOption = $("#react-select-2-option-0"),
             uploadPicture = $("#uploadPicture"),
             currentAddress = $("#currentAddress"),
@@ -35,7 +35,7 @@ public class RegistrationPage {
         return this;
     }
 
-    public RegistrationPage delAds(){
+    public RegistrationPage delAds() {
         AdBlocker.removeBanners();
         return this;
     }
@@ -108,7 +108,6 @@ public class RegistrationPage {
         submitButton.click();
         return this;
     }
-
 
 
     public RegistrationPage checkValidation() {

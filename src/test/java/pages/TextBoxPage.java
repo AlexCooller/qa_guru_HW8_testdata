@@ -17,13 +17,13 @@ public class TextBoxPage {
             outputField = $("#output");
 
 
-
     public TextBoxPage openPage() {
         open("/text-box");
         header.shouldHave(text("Text Box"));
         return this;
     }
-    public TextBoxPage delAds(){
+
+    public TextBoxPage delAds() {
         AdBlocker.removeBanners();
         return this;
     }

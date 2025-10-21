@@ -10,9 +10,9 @@ import static data.TestData.*;
 
 public class RegistrationWithTestData extends TestBase {
 
-RegistrationPage registrationPage = new RegistrationPage();
-ModalComponent modalComponent= new ModalComponent();
-TestData testData = new TestData();
+    RegistrationPage registrationPage = new RegistrationPage();
+    ModalComponent modalComponent = new ModalComponent();
+    TestData testData = new TestData();
 
     @Test
     void fillFormTest() {
@@ -68,18 +68,6 @@ TestData testData = new TestData();
                 .checkValidation();
         modalComponent.checkModalIsNotOpen();
     }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 }
